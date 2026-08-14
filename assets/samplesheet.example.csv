@@ -1,0 +1,3 @@
+sample,fastq,group
+sample01,/path/to/sample01.fastq.gz,groupA
+sample02,/path/to/sample02.fastq.gz,groupB
