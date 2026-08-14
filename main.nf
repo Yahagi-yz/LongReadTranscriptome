@@ -2,6 +2,7 @@ nextflow.enable.dsl = 2
 
 include { LRT_SMOKE } from './workflows/lrt_smoke'
 include { LRT_INPUT_VALIDATION } from './subworkflows/local/input_validation'
+include { LRT_READ_QC_FULL_LENGTH } from './subworkflows/local/read_qc_full_length'
 
 workflow {
     log.info """
@@ -24,6 +25,8 @@ workflow {
             params.library_type,
             params.transcript_backend
         )
+
+        LRT_READ_QC_FULL_LENGTH(LRT_INPUT_VALIDATION.out.samples)
     } else {
         log.info 'No --input supplied; running bootstrap smoke workflow.'
         LRT_SMOKE()
