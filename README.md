@@ -82,6 +82,25 @@ Current defaults:
 --transcript_backend isoquant
 ```
 
+## Input validation
+
+When `--input` is supplied, the workflow validates the sample sheet and reference inputs before biological modules are introduced. The current reference-guided path requires `--genome`.
+
+```bash
+nextflow run main.nf \
+  --input samples.csv \
+  --genome genome.fa \
+  --annotation annotation.gtf
+```
+
+The normalized sample sheet is published to:
+
+```text
+results/pipeline_info/validated_samplesheet.csv
+```
+
+See [`docs/io_contracts.md`](docs/io_contracts.md) for the stable sample metadata/channel contract.
+
 ## Configuration principles
 
 - Core workflow code must not contain site-specific absolute HPC paths.
