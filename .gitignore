@@ -1,0 +1,20 @@
+# Nextflow runtime
+.nextflow/
+.nextflow.log*
+work/
+
+# Pipeline output
+results/
+results_test/
+
+# Temporary/editor files
+*.tmp
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Local site-specific configs
+conf/local.config
+conf/hpc.local.config
